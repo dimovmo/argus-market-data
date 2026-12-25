@@ -1,0 +1,14 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+data/
+*.duckdb*
+
+.env
+.env.*
+!.env.example
+.DS_Store

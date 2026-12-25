@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "argus-market-data"
+version = "0.1.0"
+description = "Native Binance and Dukascopy candles with local DuckDB storage and point-in-time queries"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.2",
+    "dukascopy-python==7.0.0",
+    "httpx>=0.27",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "requests>=2.31",
+    "tenacity>=9,<10",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/market_data"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/market_data", "/tests", "/README.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
