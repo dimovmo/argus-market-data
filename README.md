@@ -6,10 +6,19 @@ Pass timezone-aware datetimes to the API. The library stores timestamps in UTC.
 
 ## Installation
 
-Use Python 3.12 or later. Run the following commands from the directory
-containing `pyproject.toml`.
+Requires Python 3.12 or later.
 
-### Install the library
+### Install directly from GitHub
+
+With Git installed, run this command to install the latest version from the `main` branch.
+
+```bash
+python -m pip install git+https://github.com/dimovmo/argus-market-data.git@main
+```
+
+### Install from a local checkout
+
+Run the following commands from the directory containing `pyproject.toml`.
 
 ```bash
 python -m pip install .
