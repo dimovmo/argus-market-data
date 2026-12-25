@@ -1,5 +1,9 @@
 # argus-market-data
 
+[![Tests](https://github.com/dimovmo/argus-market-data/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/dimovmo/argus-market-data/actions/workflows/tests.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/downloads/)
+[![License MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/dimovmo/argus-market-data/blob/main/LICENSE)
+
 Download native candles from Binance USDⓈ-M Futures and Dukascopy (bid prices),
 store them locally in DuckDB, and query them as pandas DataFrames.
 Pass timezone-aware datetimes to the API. The library stores timestamps in UTC.
@@ -167,3 +171,13 @@ It requests each timeframe directly from the server without local resampling.
 - **Gaps** — For forex, `validate()` skips gap counting and queries do not
   support filling gaps.
 - **Volume** — The library preserves the provider’s original units.
+
+## Project information
+
+See the [changelog](https://github.com/dimovmo/argus-market-data/blob/main/CHANGELOG.md)
+for changes and [GitHub Issues](https://github.com/dimovmo/argus-market-data/issues)
+to report bugs. Include your Python version, operating system, and a minimal
+example. Remove any credentials or private data before posting.
+
+The code is available under the [MIT License](https://github.com/dimovmo/argus-market-data/blob/main/LICENSE).
+Market data remains subject to each provider's terms.

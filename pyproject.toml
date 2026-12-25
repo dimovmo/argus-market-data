@@ -7,6 +7,19 @@ name = "argus-market-data"
 version = "0.1.0"
 description = "Native Binance and Dukascopy candles with local DuckDB storage and point-in-time queries"
 readme = "README.md"
+authors = [{ name = "dimovmo" }]
+keywords = ["market-data", "ohlcv", "forex", "binance", "dukascopy", "duckdb", "quantitative-finance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial",
+]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=1.2",
@@ -19,6 +32,12 @@ dependencies = [
     "tzdata",
 ]
 
+[project.urls]
+Homepage = "https://github.com/dimovmo/argus-market-data"
+Repository = "https://github.com/dimovmo/argus-market-data"
+Issues = "https://github.com/dimovmo/argus-market-data/issues"
+Changelog = "https://github.com/dimovmo/argus-market-data/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
@@ -26,7 +45,7 @@ test = ["pytest>=8"]
 packages = ["src/market_data"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/market_data", "/tests", "/README.md", "/pyproject.toml"]
+include = ["/src/market_data", "/tests", "/README.md", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
