@@ -143,6 +143,12 @@ class MarketData:
             service = MarketDataService(storage, self._provider)
             return await service.sync(symbols, timeframes, start=start, end=end)
 
+    def dashboard(self, *, port: int = 8765, open_browser: bool = True):
+        """Show this instance in a background dashboard. Call close() to stop it."""
+        from .dashboard import DashboardSession
+
+        return DashboardSession(self, port, open_browser)
+
     def dashboard_report(self, symbol: str | None = None) -> list[dict]:
         """Inspect all saved providers using one availability cutoff."""
         cutoff = datetime.now(UTC)

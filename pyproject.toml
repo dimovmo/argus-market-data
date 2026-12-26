@@ -32,6 +32,9 @@ dependencies = [
     "tzdata",
 ]
 
+[project.scripts]
+market-data-dashboard = "market_data.dashboard.__main__:main"
+
 [project.urls]
 Homepage = "https://github.com/dimovmo/argus-market-data"
 Repository = "https://github.com/dimovmo/argus-market-data"
@@ -45,7 +48,8 @@ test = ["pytest>=8"]
 packages = ["src/market_data"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/market_data", "/tests", "/README.md", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml"]
+exclude = ["/frontend/node_modules", "/frontend/dist"]
+include = ["/src/market_data", "/frontend", "/tests", "/README.md", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

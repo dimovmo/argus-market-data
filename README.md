@@ -8,6 +8,11 @@ Download native candles from Binance USDⓈ-M Futures and Dukascopy (bid prices)
 store them locally in DuckDB, and query them as pandas DataFrames.
 Pass timezone-aware datetimes to the API. The library stores timestamps in UTC.
 
+[Open the local dashboard](#local-dashboard) to inspect coverage, gaps,
+freshness, candlesticks, and volume. The package includes the compiled UI.
+
+![Market Data in Argus showing BTCUSDT and EURUSD coverage, five-minute BTCUSDT candles and volume](docs/dashboard.png)
+
 ## Installation
 
 Requires Python 3.12 or later.
@@ -28,19 +33,62 @@ Run the following commands from the directory containing `pyproject.toml`.
 python -m pip install .
 ```
 
-### Set up a development environment and run the tests
+## Local dashboard
+
+Choose one way to open the dashboard. If you already run Argus, use its
+Market Data view. Both modes use port 8765 by default. The standalone
+server listens on loopback only and requires no Node.js installation.
+
+### Terminal
 
 ```bash
-python -m pip install -e ".[test]"
-python -m pytest -q
+market-data-dashboard
 ```
 
-### Build a wheel and source distribution
+Open [the dashboard](http://127.0.0.1:8765/) and press Ctrl+C in the terminal
+to stop it. The default database is `data/argus.duckdb` relative to the
+working directory. Use an absolute path if you start the server elsewhere.
+
+To inspect the database created by the [Binance examples](#binance-examples)
+on a different port, run
 
 ```bash
-python -m pip install build
-python -m build
+python -m market_data.dashboard --db data/example.duckdb --port 8766
 ```
+
+Open [the example dashboard](http://127.0.0.1:8766/). Both commands accept
+`--db` and `--port`.
+
+### Jupyter or an interactive Python session
+
+Reuse your existing `MarketData` instance to inspect the same database.
+The server runs in the background and opens a browser tab by default.
+
+```python
+from market_data import MarketData
+
+market = MarketData("data/argus.duckdb")
+session = market.dashboard()
+print(session.url)
+```
+
+Pass `open_browser=False` to skip opening a tab or `port=0` to let the OS
+choose a free port. Keep the Python session running while you browse.
+When finished, run this in a separate cell.
+
+```python
+session.close()
+```
+
+### Inspect stored data
+
+Filter by provider, symbol, timeframe, or status. Select a row to inspect
+candles and volume in UTC. **Coverage** measures completeness within the
+stored range. **Freshness** counts completed intervals since the last
+stored close. A series can have 100% coverage and still be behind.
+
+**Check now** and **Every minute** reread DuckDB. Use `market.sync()`
+to download candles, then refresh the dashboard.
 
 ## Binance examples
 
@@ -171,6 +219,34 @@ It requests each timeframe directly from the server without local resampling.
 - **Gaps** — For forex, `validate()` skips gap counting and queries do not
   support filling gaps.
 - **Volume** — The library preserves the provider’s original units.
+
+## Development
+
+### Set up a development environment and run the tests
+
+```bash
+python -m pip install -e ".[test]"
+python -m pytest -q
+```
+
+### Rebuild the dashboard after UI changes
+
+Run these commands from the directory containing `pyproject.toml`.
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
+```
+
+Include the updated files in `src/market_data/dashboard/static/` when
+committing UI changes. Python packaging uses those files directly.
+
+### Build a wheel and source distribution
+
+```bash
+python -m pip install build
+python -m build
+```
 
 ## Project information
 
